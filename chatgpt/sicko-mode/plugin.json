@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sicko-mode",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "SICKO MODE (z9): the main agent plans and verifies while parallel gpt-6-luna / gpt-6.2-sol subagents do the work, with escalation, verification gates and a self-improving lessons loop. For big coding and research jobs."
 }

@@ -25,6 +25,10 @@ Results: [`results/results.md`](results/results.md). Raw per-run data: [`results
 
 Research answers that can change (latest releases, latest versions) are checked against snapshots taken just before and just after the runs. Neither snapshot changed during the runs.
 
+## Checker calibration
+
+The writing checker's gate is calibrated on human and ChatGPT answers from the HC3 dataset, using the threshold method from Google DeepMind's SynthID-Text paper. The method and results are in [`calibration/`](calibration/README.md).
+
 ## Reproduce
 
 ```bash
@@ -46,4 +50,5 @@ python3 benchmarks/aggregate.py /tmp/z9runs
 - **Shared lessons.** z9 runs read and write the global lessons file (`~/.z9/lessons.md`), so a later z9 run could use what an earlier one learned. That is z9's self-improvement loop working as designed, but it means the z9 runs weren't fully independent.
 - **T5 is strict about wording.** Each setup failed one passage by keeping a number but rewording its phrase ("42 of them" for "42 volunteers"). The prompt asked for facts exactly as written, so these count as misses; the grader was not changed after the runs.
 - **T5 measures style tells, not detectability.** The checker is a deterministic list of stock words, phrases and patterns. It is not an AI detector, and the benchmark makes no claim about detectors or watermarks.
+- **T5 uses the original checker.** The checker in z9 was recalibrated after these runs (see `calibration/`). T5's grader keeps its frozen copy of the original, so these results stay comparable.
 - One grader fix after the runs: T4 originally failed the answer "fastapi (organization)" for an extra label. The grader now ignores notes in parentheses, and every run was re-graded with the same grader.
