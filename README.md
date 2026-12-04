@@ -34,11 +34,31 @@ It's a tutorial, and he be spitting on the cloud computer.
 
 ## Why
 
-- **Cheaper.** Worker models cost a small fraction of the planner's price per token, and they do the bulk reading, searching and typing.
-- **Faster.** Independent pieces run in parallel.
+- **Cheaper on big jobs.** Worker models cost a small fraction of the planner's price per token, and they do the bulk reading, searching and typing.
+- **Faster on big jobs.** Independent pieces run in parallel.
 - **Still high quality.** The planner does the judgment and checks every worker result before it reaches you.
 
-**The honest cost note.** The planner still spends tokens on planning, briefing, verifying and synthesizing, and some work gets redone. So the real saving is smaller than the per-token price gap. It is biggest on wide research, codebase mapping, migrations and test suites, and smallest on small or judgment-heavy tasks. For small tasks z9 tells the agent to skip the workflow. Measure it on your own work before you trust the numbers.
+**The honest cost note.** The planner still spends tokens on planning, briefing, verifying and synthesizing, and some work gets redone. So the real saving is smaller than the per-token price gap. It is biggest on wide research, codebase mapping, migrations and test suites, and smallest on small or judgment-heavy tasks. For small tasks z9 tells the agent to skip the workflow. The benchmark below shows the small-task side of this.
+
+## Benchmarks (real runs)
+
+Four auto-graded tasks, each run headless in Claude Code in December 2026. Method, caveats and raw data are in [`benchmarks/`](benchmarks/README.md).
+
+| Task | z9 | Opus 5.5 alone | Haiku alone |
+|---|---|---|---|
+| T1 build: 6 modules, 69 hidden tests | 69/69 · 228s · $1.16 | 69/69 · 169s · $0.95 | 69/69 · 191s · $0.10 |
+| T2 bug hunt: 8 planted bugs | 8/8, 0 regressions · 89s · $0.70 | 8/8, 0 regressions · 76s · $0.56 | 8/8, 0 regressions · 104s · $0.04 |
+| T3 research: 40 facts on 10 repos | 40/40 · 118s · $0.66 | 40/40 · 51s · $0.45 | 40/40 · 48s · $0.03 |
+| T4 deep research: 10 multi-hop questions | 10/10 · 336s · $1.28 | 10/10 · 160s · $0.59 | 10/10 · 299s · $0.50 |
+| **Whole suite** | **100% · 12.8 min · $3.80** | **100% · 7.6 min · $2.56** | **100% · 10.7 min · $0.67** |
+
+What the numbers say:
+
+- **Accuracy.** z9 got every point in every run: 69/69 hidden tests, 8/8 bugs with zero regressions, 40/40 facts and 10/10 multi-hop answers. Every research answer came with a source.
+- **Research.** On deep research, Haiku workers carried 69% of z9's tokens while Opus planned and checked. z9 sent out 7–8 workers per run.
+- **Speed and cost.** At this size, z9 was slower and more expensive than plain Opus: 1.5× the cost and 1.7× the time. Every task fit in one agent, and Haiku alone also got everything right for about a quarter of Opus's cost. The planning and checking overhead pays off only when the work is big enough to split, and these tasks weren't. Larger jobs weren't measured.
+
+Times and costs are means over 1–2 runs per setup. Costs are the API-equivalent figures Claude Code reports.
 
 ## Install
 
@@ -247,6 +267,7 @@ sicko-mode/
 ├── README.md · PUBLISHING.md · LICENSE · install.sh
 ├── .claude-plugin/                   # Claude Code plugin.json, marketplace.json
 ├── .agents/plugins/marketplace.json  # ChatGPT / Codex marketplace
+├── benchmarks/                       # tasks, hidden graders, runner, results
 ├── z9/                               # Claude Code skill
 │   ├── SKILL.md · references/ · assets/agents/z9-*.md · assets/settings.json
 └── chatgpt/sicko-mode/               # ChatGPT / Codex plugin
