@@ -1,4 +1,4 @@
-# Installing Omega into a project
+# Installing z9 into a project
 
 Templates live in this skill's `assets/` folder. Install into the project the user is working in (its root, where `.claude/` lives or will live). Before writing anything, list the changes for the user; never overwrite an existing file — merge.
 
@@ -7,9 +7,9 @@ Copy the three agent files from `assets/agents/` into `<project>/.claude/agents/
 
 | File | Model | Role |
 |---|---|---|
-| `omega-researcher.md` | Haiku | one research lane, sourced findings |
-| `omega-builder.md` | Haiku | one implementation subtask within owned files |
-| `omega-specialist.md` | Sonnet | escalations: failed-twice or harder subtasks |
+| `z9-researcher.md` | Haiku | one research lane, sourced findings |
+| `z9-builder.md` | Haiku | one implementation subtask within owned files |
+| `z9-specialist.md` | Sonnet | escalations: failed-twice or harder subtasks |
 
 If a file with the same name exists, show the difference and ask before replacing it.
 
@@ -20,7 +20,7 @@ To make the agents available in **every** project instead of one, the user can c
 Adjust the builder's `tools` list if the project needs fewer powers (for example drop `Bash` in a repo where tests should only be run by the main session).
 
 ## 2. CLAUDE.md
-Append the contents of `assets/claude-md-section.md` to `<project>/CLAUDE.md` (create the file if missing). If an Omega section is already there, update it in place rather than adding a second one.
+Append the contents of `assets/claude-md-section.md` to `<project>/CLAUDE.md` (create the file if missing). If a z9 section is already there, update it in place rather than adding a second one.
 
 ## 3. Settings (optional — ask first)
 `assets/settings.json` holds the recommended project settings:
@@ -35,5 +35,11 @@ Merge these keys into `<project>/.claude/settings.json` — keep every key alrea
 
 Note: the docs don't explicitly confirm that the auto-compact env var is honored from a project settings file. If compaction doesn't seem to change, the user can set it in their shell instead: `export CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=40`.
 
-## 4. Confirm
-Tell the user what was added and where, and that the new agents and settings take effect in the next session (or after `/agents` reloads them).
+## 4. Lessons file
+Create `<project>/.z9/lessons.md` with a one-line header (`# z9 lessons for this project — edited by z9's RETRO step, safe to edit by hand`). Ask the user whether `.z9/` should be committed (shared lessons for the team) or added to `.gitignore` (personal).
+
+## 5. Confirm
+Tell the user what was added and where, that the new agents and settings take effect in the next session (or after `/agents` reloads them), and finish with a two-line "how to use it now" reminder: `/z9 <big task>` and `/z9` alone for the guide.
+
+## Plugin installs
+If z9 was installed as a Claude Code plugin (`/plugin install sicko-mode@sicko-mode`), the three agents already ship with it as `sicko-mode:z9-builder`, `sicko-mode:z9-researcher` and `sicko-mode:z9-specialist`, and the skill is `/sicko-mode:z9`. Skip step 1 unless the user also wants un-prefixed project agents.

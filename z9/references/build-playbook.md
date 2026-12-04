@@ -1,6 +1,6 @@
 # Build playbook
 
-How to run Omega on code: features, refactors, migrations, test suites, bug sweeps and audits.
+How to run z9 on code: features, refactors, migrations, test suites, bug sweeps and audits.
 
 ## Contents
 1. Map the project
@@ -69,7 +69,7 @@ Keep each wave ≤ ~6–8 builders so verification stays thorough. If the item l
 
 ## 6. Dispatching builders
 
-Use `omega-builder` (or `general-purpose` + `model: "haiku"`) with the builder template from `briefing.md`. Each brief includes the stack, check commands, owned files, pasted interfaces, conventions, and the report format. Launch a wave in one message.
+Use `z9-builder` (or `general-purpose` + `model: "haiku"`) with the builder template from `briefing.md`. Each brief includes the stack, check commands, owned files, pasted interfaces, conventions, and the report format. Launch a wave in one message.
 
 When the project uses git, parallel builders editing the same working tree is fine **as long as file ownership doesn't overlap**. For riskier parallel work (big refactors, conflicting experiments), use worktree isolation for each builder so each has its own copy and you merge deliberately.
 
@@ -96,7 +96,7 @@ Red flags that need a closer look: tests modified to pass, broad `try/catch`, di
 
 - Don't let builders commit or push. You commit at the end (only if the user wants commits), with a message describing the whole change.
 - If the user wants reviewable history, commit per wave or per subtask after verification.
-- Never force-push or rewrite history as part of Omega.
+- Never force-push or rewrite history as part of z9.
 
 ## 10. Task-type recipes
 

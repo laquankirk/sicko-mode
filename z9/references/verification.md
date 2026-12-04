@@ -45,7 +45,7 @@ Pick the cheapest correct fix:
 | Small, obvious fix (typo, one wrong line, missing import) | Fix it yourself. Re-dispatching costs more. |
 | Clear mistake, worker understood the task | Re-dispatch **the same worker type** with a correction brief: quote what was wrong, say exactly what correct looks like. |
 | Worker misunderstood the task | The brief was the problem. Rewrite it (more context, tighter scope, an example) and re-dispatch. Check other briefs from that wave for the same flaw. |
-| Same subtask failed twice on Haiku | **Escalate to Sonnet** (`omega-specialist`, or `model: "sonnet"`) with the full history of what failed. |
+| Same subtask failed twice on Haiku | **Escalate to Sonnet** (`z9-specialist`, or `model: "sonnet"`) with the full history of what failed. |
 | Hard reasoning: concurrency, security, numerical correctness, intricate algorithms, a subtle cross-module bug | Do it yourself (Opus), or escalate to Sonnet straight away — don't burn Haiku attempts. |
 | Research conflict that matters | Narrow follow-up researcher aimed at the specific conflict, with both sources named. |
 | A source can't be verified | Downgrade the claim to unverified; find another source or state the uncertainty. |
@@ -53,10 +53,10 @@ Pick the cheapest correct fix:
 ## The escalation ladder
 
 ```
-Haiku (omega-builder / omega-researcher)   ← default for volume
+Haiku (z9-builder / z9-researcher)   ← default for volume
    │  failed twice, or task needs deeper reasoning
    ▼
-Sonnet (omega-specialist)                  ← harder subtasks, still delegated
+Sonnet (z9-specialist)                  ← harder subtasks, still delegated
    │  still failing, or it's core design/judgment
    ▼
 Opus (you)                                 ← do it directly

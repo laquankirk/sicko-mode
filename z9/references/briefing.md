@@ -1,6 +1,6 @@
 # Writing subagent briefs
 
-A subagent starts with **zero context**: it hasn't seen the conversation, the plan, or the files you read. Everything it needs must be in the brief. Haiku is capable but literal — when a brief is vague it fills the gap with a plausible guess, and that guess is what you'll spend tokens fixing. A good brief is the cheapest quality lever in Omega.
+A subagent starts with **zero context**: it hasn't seen the conversation, the plan, or the files you read. Everything it needs must be in the brief. Haiku is capable but literal — when a brief is vague it fills the gap with a plausible guess, and that guess is what you'll spend tokens fixing. A good brief is the cheapest quality lever in z9.
 
 ## The five parts
 

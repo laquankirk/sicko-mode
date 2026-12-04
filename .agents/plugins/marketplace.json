@@ -1,0 +1,20 @@
+{
+  "name": "sicko-mode",
+  "interface": {
+    "displayName": "SICKO MODE"
+  },
+  "plugins": [
+    {
+      "name": "sicko-mode",
+      "source": {
+        "source": "local",
+        "path": "./chatgpt/sicko-mode"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

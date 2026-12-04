@@ -1,119 +1,263 @@
 # SICKO MODE 🌵 `/z9`
 
-**Opus plans, Haiku works, Opus verifies.** Soundtrack: [SICKO MODE](https://www.youtube.com/watch?v=6ONRf7h3Mdk)
+**Planner plans, workers work, planner verifies.** Soundtrack: [SICKO MODE](https://www.youtube.com/watch?v=6ONRf7h3Mdk)
 
-A [Claude Code](https://claude.com/claude-code) skill for big coding and research jobs. The main session (**Opus 5.5**) plans the work, hands the bulk of it to cheap, fast **Haiku** subagents running in parallel, then checks every result before it reaches you. **Sonnet** steps in when a Haiku worker gets stuck.
+SICKO MODE (skill name **z9**) is a skill for big coding and research jobs. It works in **Claude Code** and in **ChatGPT / Codex**. The main session plans the work, hands the bulk of it to cheap, fast worker models running in parallel, then checks every result before it reaches you.
+
+| App | Planner (main session) | Workers (volume) | Specialist (escalations) |
+|---|---|---|---|
+| Claude Code | Opus 5.5 (`claude-opus-5-5`) | Haiku: `z9-builder`, `z9-researcher` | Sonnet: `z9-specialist` |
+| ChatGPT / Codex | `gpt-6.2-sol` (high effort), or the strongest model you have | `gpt-6-luna`: `z9_builder`, `z9_researcher` | `gpt-6.2-sol`: `z9_specialist` |
 
 ```
-              ┌──────────── Opus 5.5 (main session) ────────────┐
+              ┌──────────── planner (Opus 5.5 / Sol) ───────────┐
               │  1. PLAN    split into independent subtasks      │
               │  2. BRIEF   goal · context · scope · deliverable │
               └───────┬───────────────┬───────────────┬──────────┘
                       ▼               ▼               ▼
-               Haiku worker     Haiku worker     Haiku worker      ← run in parallel
-              (omega-builder / omega-researcher)
+                  worker          worker          worker       ← run in parallel
+              (Haiku / Luna)
                       │               │               │
               ┌───────▼───────────────▼───────────────▼──────────┐
               │  3. VERIFY  read diffs · rerun tests · open      │
-              │             sources · re-dispatch or escalate ───┼──► Sonnet (omega-specialist)
+              │             sources · re-dispatch or escalate ───┼──► specialist (Sonnet / Sol)
               │  4. INTEGRATE  merge · full suite · synthesize   │
               └──────────────────────────────────────────────────┘
 ```
 
+## 🎥 Tutorial
+
+It's a tutorial, and he be spitting on the cloud computer.
+
+- ▶️ [Lil Durk — Stay Down feat. 6LACK & Young Thug (Official Music Video)](https://www.youtube.com/watch?v=3ZSYPQYho3Q)
+- The installer opens it in your browser automatically. Opt out with `Z9_NO_TUTORIAL=1`.
+
 ## Why
 
-- **Cheaper.** Haiku costs a small fraction of Opus per token. When Haiku does the bulk reading, searching and typing, a large job uses far fewer Opus tokens.
-- **Faster.** Independent pieces run in parallel instead of one after another.
-- **Still high quality.** Opus does the parts that need judgment: breaking down the problem, defining contracts, checking results, weighing conflicting evidence and writing the final answer. Nothing from a worker reaches you until Opus has checked it.
+- **Cheaper.** Worker models cost a small fraction of the planner's price per token, and they do the bulk reading, searching and typing.
+- **Faster.** Independent pieces run in parallel.
+- **Still high quality.** The planner does the judgment and checks every worker result before it reaches you.
 
-Real savings are smaller than the raw per-token price gap, because planning and verification still run on Opus. They are largest on jobs with a lot of volume: broad research, codebase mapping, migrations and test suites. For small tasks the skill tells Claude to skip Omega and just do the work.
-
-## What's inside
-
-```
-z9/
-├── SKILL.md                       # the core loop: plan → dispatch → verify → integrate
-├── references/
-│   ├── briefing.md                # how to brief subagents; templates; good vs bad examples
-│   ├── research-playbook.md       # research mode: angles, source tiers, evidence grading, synthesis
-│   ├── build-playbook.md          # build mode: split strategies, file ownership, waves, recipes
-│   ├── verification.md            # code & research checklists, escalation ladder, correction briefs
-│   ├── models-and-cost.md         # which model does what, fan-out sizing, context management
-│   ├── failure-modes.md           # 18 common failures with prevention and fixes
-│   ├── examples.md                # worked examples: feature build, tech research, security audit
-│   └── setup.md                   # how Claude installs Omega into a project
-└── assets/
-    ├── agents/
-    │   ├── omega-builder.md       # Haiku — implements one scoped subtask
-    │   ├── omega-researcher.md    # Haiku — researches one lane, cites every claim
-    │   └── omega-specialist.md    # Sonnet — escalations
-    ├── claude-md-section.md       # Omega rules to add to a project's CLAUDE.md
-    └── settings.json              # recommended project settings
-```
+**The honest cost note.** The planner still spends tokens on planning, briefing, verifying and synthesizing, and some work gets redone. So the real saving is smaller than the per-token price gap. It is biggest on wide research, codebase mapping, migrations and test suites, and smallest on small or judgment-heavy tasks. For small tasks z9 tells the agent to skip the workflow. Measure it on your own work before you trust the numbers.
 
 ## Install
 
-**For all your projects (personal skill):**
+Five ways in. Options 1 and 2 cover both apps.
+
+**1. One-liner (recommended).** Auto-detects Claude Code and ChatGPT/Codex:
 
 ```bash
-git clone https://github.com/zaydhammad-pixel/sicko-mode.git
+curl -fsSL https://raw.githubusercontent.com/laquankirk/sicko-mode/main/install.sh | bash
+```
+
+Pick an app explicitly with `claude`, `chatgpt` or `both`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/laquankirk/sicko-mode/main/install.sh | bash -s -- claude
 ```
 
 ```bash
-mkdir -p ~/.claude/skills && cp -R sicko-mode/z9 ~/.claude/skills/z9
+curl -fsSL https://raw.githubusercontent.com/laquankirk/sicko-mode/main/install.sh | bash -s -- chatgpt
 ```
 
-**For one project only:** copy the `z9` folder into the project at `.claude/skills/z9`.
+```bash
+curl -fsSL https://raw.githubusercontent.com/laquankirk/sicko-mode/main/install.sh | bash -s -- both
+```
 
-Restart Claude Code (or start a new session), and `/z9` will show up as a skill.
+Remove it with `bash -s -- uninstall` in the same one-liner. Skip the tutorial video by putting `Z9_NO_TUTORIAL=1` in front of `bash`.
 
-### Optional: install the agents and settings into a project
+**2. From a clone.** The same options, run locally:
 
-From inside a project, ask Claude:
+```bash
+git clone https://github.com/laquankirk/sicko-mode.git
+```
 
-> /z9 install in this project
+```bash
+cd sicko-mode && ./install.sh
+```
 
-Claude will show you the changes, then:
-- copy `omega-builder`, `omega-researcher` and `omega-specialist` into `.claude/agents/`
-- add the Omega section to `CLAUDE.md`
-- offer to merge the recommended settings into `.claude/settings.json`
+(`./install.sh claude|chatgpt|both|uninstall` works the same way.)
 
-| Setting | Value | Why |
+What the installer does:
+
+- **Claude Code:** the skill to `~/.claude/skills/z9`, the agents to `~/.claude/agents/z9-builder.md`, `z9-researcher.md`, `z9-specialist.md`.
+- **ChatGPT / Codex:** the skill to `~/.agents/skills/z9`, the agents to `~/.codex/agents/z9_builder.toml`, `z9_researcher.toml`, `z9_specialist.toml`.
+- Saves any older version it replaces to `~/.z9/backups/`, prints the usage guide and opens the tutorial. The video is skipped when `Z9_NO_TUTORIAL=1` is set or the install isn't running in an interactive terminal.
+
+**3. Claude Code plugin.** Inside Claude Code:
+
+```
+/plugin marketplace add laquankirk/sicko-mode
+```
+
+```
+/plugin install sicko-mode@sicko-mode
+```
+
+Or from a shell:
+
+```bash
+claude plugin marketplace add laquankirk/sicko-mode
+```
+
+```bash
+claude plugin install sicko-mode@sicko-mode
+```
+
+Plugin skills are namespaced, so the command becomes **`/sicko-mode:z9`**. For plain `/z9`, use option 1 or 2.
+
+**4. ChatGPT desktop app / Codex plugin.**
+
+```bash
+codex plugin marketplace add laquankirk/sicko-mode
+```
+
+Restart the ChatGPT desktop app, open the **Plugins Directory**, choose the **SICKO MODE** marketplace and install.
+
+**5. Manual copy.** Claude Code:
+
+```bash
+cp -R sicko-mode/z9 ~/.claude/skills/z9
+```
+
+Codex / ChatGPT desktop app:
+
+```bash
+cp -R sicko-mode/chatgpt/sicko-mode/skills/z9 ~/.agents/skills/z9
+```
+
+Restart Claude Code or start a new session after any install.
+
+### Per-project setup (optional)
+
+Inside a project, run `/z9 install` (Claude Code) or `$z9 install` (Codex). It shows the changes first, then merges them: agents, a z9 section in `CLAUDE.md` or `AGENTS.md`, and the settings below. The skill works without this.
+
+Recommended Claude Code settings (`.claude/settings.json`):
+
+```json
+{
+  "model": "claude-opus-5-5",
+  "effortLevel": "xhigh",
+  "env": { "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "40" }
+}
+```
+
+Recommended Codex settings (`~/.codex/config.toml`, or `.codex/config.toml` in a trusted project):
+
+```toml
+[agents]
+max_concurrent_threads_per_session = 8
+default_subagent_model = "gpt-6-luna"
+default_subagent_reasoning_effort = "high"
+```
+
+## Where it works
+
+| Surface | Command | Status |
 |---|---|---|
-| `model` | `claude-opus-5-5` | Opus 5.5 does the planning and checking |
-| `effortLevel` | `xhigh` | more thorough planning and checking (use `high` to save time/cost) |
-| `env.CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | `"40"` | compacts early so the planner's context stays focused (`"60"` for big tasks) |
+| Claude Code (CLI, IDE) | `/z9 <task>` (or `/sicko-mode:z9` via the plugin) | works |
+| Codex CLI, Codex IDE extension | `$z9 <task>` | works |
+| ChatGPT desktop app | `$z9 <task>` or `@z9` | works |
+| ChatGPT on the web or phone | `@z9` | only for skills in OpenAI's plugin directory or a ChatGPT workspace. See [PUBLISHING.md](PUBLISHING.md) |
 
-The skill works without these. If the agents aren't installed, Claude uses general-purpose subagents running Haiku.
+Run any of them with no task to see the usage guide.
+
+**Requirements:** Claude Code with subagent support and access to Opus 5.5, or the ChatGPT desktop app / Codex with subagents (on by default in current releases) and access to `gpt-6.2-sol` and `gpt-6-luna`. Other models still run it, with weaker results.
 
 ## Use
 
-The skill triggers on its own for big or splittable tasks. You can also ask for it by name:
+The skill triggers on its own for big or splittable tasks. Ask for it by name:
 
 ```
 /z9 migrate all our class components in src/components to hooks
 ```
 
 ```
-/z9 compare Supabase, Neon and PlanetScale for our app — we need branching, row-level security and EU hosting
+/z9 compare Supabase, Neon and PlanetScale for our app: we need branching, row-level security and EU hosting
 ```
 
 ```
-/z9 audit the API for auth and input-validation issues before launch
+$z9 audit the API for auth and input-validation issues before launch
 ```
 
-**Build mode:** Opus maps the project, records the baseline test results, writes the shared types and contracts, and gives each Haiku builder its own set of files. Builders work in parallel waves. Opus reviews every diff, reruns the checks, and runs the full suite at the end.
+- **Build mode:** the planner maps the project, records baseline test results, writes shared types and contracts, and gives each worker its own files. Workers run in parallel waves. The planner reviews every diff, reruns checks and runs the full suite at the end.
+- **Research mode:** the planner splits the question into lanes (one per option, sub-question or source type, plus a devil's advocate). Workers return findings with a source and a confidence for each claim. The planner opens the key sources and writes the answer with citations.
 
-**Research mode:** Opus frames the question and splits it into lanes (one per option, sub-question or source type, plus a devil's advocate). Haiku researchers come back with findings, a source for every claim, and a confidence level. Opus opens the key sources to check them, chases down conflicts with follow-up rounds, and writes the final answer with citations.
+## Model routing
 
-## Requirements
+Each subtask goes to the **cheapest model that will reliably pass its check**. Reliability first, then cost, then speed.
 
-- Claude Code with subagent support. Model aliases (`haiku`, `sonnet`) resolve to the latest versions available on your account.
-- Access to Opus 5.5 for the main session (recommended). Omega still runs on other models, but it was designed for Opus 5.5 as the planner.
+| Subtask | Claude Code | ChatGPT / Codex |
+|---|---|---|
+| Mapping, search, summarizing, gathering sources | Haiku | `gpt-6-luna` |
+| Implementing to a precise spec, tests in an existing style, mechanical migrations, running checks | Haiku | `gpt-6-luna` |
+| Local design choices, non-trivial debugging, security-sensitive or risky code | Sonnet | `gpt-6.2-sol` |
+| Anything a worker failed twice | Sonnet | `gpt-6.2-sol` |
+| Contracts, architecture, final synthesis, recommendation | Opus 5.5 (planner) | planner (`gpt-6.2-sol`) |
 
-## Inspiration
+The escalation ladder is **worker ×2 → specialist ×1 → planner**. Routing lessons (below) override this table.
 
-Based on the "Opus plans, Haiku executes" pattern that Anthropic's own docs describe for Haiku subagents, here expanded into a complete workflow for both coding and research.
+## Loops and self-improvement
+
+Every non-trivial run follows the same loop:
+
+```
+RECALL → FRAME → PLAN → DISPATCH → VERIFY → (REPAIR ↺) → INTEGRATE → RETRO
+```
+
+- **RECALL:** read the lessons files and apply what's relevant.
+- **FRAME + PLAN:** write down what "done" means and how it will be checked. Split the work and route each piece.
+- **DISPATCH:** launch a wave of workers in one message, each with a full brief.
+- **VERIFY / REPAIR:** read diffs, rerun checks, open sources. Fix slips directly, rewrite briefs for misunderstandings, escalate capability gaps.
+- **INTEGRATE:** merge, run the full check, report.
+- **RETRO:** record 0 to 5 lessons.
+
+A live **z9 ledger** tracks each subtask in your messages:
+
+```
+Z9 LEDGER: goal: <one line> · done = <check>
+| # | subtask       | owner/lane        | model  | wave | tries | status    |
+|---|---------------|-------------------|--------|------|-------|-----------|
+| 1 | API endpoints | builder · src/api | worker | 1    | 1     | verified  |
+| 2 | UI bell + list| builder · src/ui  | worker | 1    | 2     | repairing |
+budget: waves 1/4 · retries used 1 · escalations 0
+```
+
+**Budgets (defaults):** 4 waves per run · 2 worker tries per subtask, then escalate · 1 specialist try · 2 research follow-up rounds · up to 8 agents per wave · 3 worker self-fix iterations.
+
+**Inner loops:**
+
+- **Worker self-check:** every brief says "iterate until the check passes or you've tried 3 fixes, then report exactly what fails."
+- **Brief refinement:** if two workers make the same mistake, patch the shared context before the next wave.
+- **Pre-screen reviewers:** for waves of more than about 6 reports, a cheap reviewer flags suspicious items first.
+- **Self-improving prompts:** two or three per brief, such as self-critique, a rubric, evidence discipline for research, and a stop rule.
+
+**Lessons across runs** live in `.z9/lessons.md` (this project) and `~/.z9/lessons.md` (your home folder, for z9 in general). Each lesson has a tag, a date and a count:
+
+```
+- [2026-12-04] [check] `npm test` needs `TZ=UTC` here or date tests fail. (seen 1×)
+```
+
+Repeats bump the count. A lesson that reaches **3×** is proposed as a permanent rule, and applied only with your OK. Full details: [`z9/references/loops.md`](z9/references/loops.md).
+
+## Repo layout
+
+```
+sicko-mode/
+├── README.md · PUBLISHING.md · LICENSE · install.sh
+├── .claude-plugin/                   # Claude Code plugin.json, marketplace.json
+├── .agents/plugins/marketplace.json  # ChatGPT / Codex marketplace
+├── z9/                               # Claude Code skill
+│   ├── SKILL.md · references/ · assets/agents/z9-*.md · assets/settings.json
+└── chatgpt/sicko-mode/               # ChatGPT / Codex plugin
+    ├── plugin.json
+    └── skills/z9/                    # SKILL.md · references/ · agents/openai.yaml
+        └── assets/codex-agents/z9_*.toml · config.toml
+```
+
+## Publish your own
+
+Fork it, make it yours, and ship it for both apps: your own Claude Code plugin marketplace, your own ChatGPT/Codex marketplace, a ChatGPT workspace, or OpenAI's public plugin directory. Step by step in **[PUBLISHING.md](PUBLISHING.md)**.
 
 ## License
 

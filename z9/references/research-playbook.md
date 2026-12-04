@@ -1,6 +1,6 @@
 # Research playbook
 
-Omega's research mode treats research like a newsroom: you are the editor who decides what the story needs and checks the facts; Haiku researchers are reporters who each cover one beat and file sourced notes. The final piece is written by the editor.
+z9's research mode treats research like a newsroom: you are the editor who decides what the story needs and checks the facts; Haiku researchers are reporters who each cover one beat and file sourced notes. The final piece is written by the editor.
 
 ## Contents
 1. Frame the question
@@ -54,7 +54,7 @@ For code research the "sources" are files: cite `path:line`, and treat tests and
 
 ## 4. Dispatch
 
-Use `omega-researcher` (or `general-purpose` + `model: "haiku"`) with the researcher brief template from `briefing.md`. Every brief includes:
+Use `z9-researcher` (or `general-purpose` + `model: "haiku"`) with the researcher brief template from `briefing.md`. Every brief includes:
 
 - the overall question in one line (so the researcher understands relevance),
 - its lane and the other lanes (so it stays in its own),

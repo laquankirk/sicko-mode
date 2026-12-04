@@ -1,6 +1,6 @@
 # Failure modes and fixes
 
-The usual ways Omega goes wrong, how to spot them, and what to do. Skim before a big run.
+The usual ways z9 goes wrong, how to spot them, and what to do. Skim before a big run.
 
 | # | Failure | Symptom | Prevention | Fix |
 |---|---|---|---|---|
@@ -15,7 +15,7 @@ The usual ways Omega goes wrong, how to spot them, and what to do. Skim before a
 | 9 | **Lane drift** | Researchers overlap; same facts gathered three times | Name the other lanes in every brief | Deduplicate; tighten lanes next round |
 | 10 | **Scope creep** | Worker "improves" unrelated code | "Nothing outside scope" + owned files | Revert unrelated changes |
 | 11 | **Over-fanning** | Too many workers; verification gets shallow; context floods | ≤ ~8 per wave; waves with verification in between | Pause, verify what you have, run the rest as a later wave |
-| 12 | **Under-fanning / pointless fan-out** | Spawning agents for a 3-step task; slower and pricier than doing it | The "Omega or just do it?" check | Just do it yourself |
+| 12 | **Under-fanning / pointless fan-out** | Spawning agents for a 3-step task; slower and pricier than doing it | The "z9 or just do it?" check | Just do it yourself |
 | 13 | **Context flood** | Your context fills with raw worker output; you lose the plan | Summaries with pointers; plan ledger; early compaction | Restate the ledger compactly; compact |
 | 14 | **Retry loop** | Same subtask fails over and over on Haiku | Two strikes then escalate | Escalate to Sonnet with the history, or do it yourself |
 | 15 | **Pieces pass, whole fails** | Every builder green, combined build broken | Integration step with full suite | Fix at integration; add a cross-piece test |

@@ -1,0 +1,11 @@
+{
+  "name": "sicko-mode",
+  "owner": { "name": "laquankirk" },
+  "plugins": [
+    {
+      "name": "sicko-mode",
+      "source": "./",
+      "description": "SICKO MODE (z9): Opus plans, Haiku subagents work in parallel, Opus verifies. Big coding + research jobs, cheaper and faster."
+    }
+  ]
+}

@@ -20,7 +20,7 @@ Three end-to-end runs, condensed. They show the shape of good planning, briefs, 
   - **B3 Seed + fixtures** — owns `prisma/seed-notifications.ts`, `tests/fixtures/notifications.ts`
 - Reserved for Opus at integration: `components/Header.tsx` (mount the bell), `prisma/seed.ts` (call the new seed).
 
-**Dispatch** — one message, three `omega-builder` calls, each brief with the contract and `NotificationDTO` pasted, the Vitest style from an existing test, owned files, and `npm test -- notifications` + `npx tsc --noEmit` as the check.
+**Dispatch** — one message, three `z9-builder` calls, each brief with the contract and `NotificationDTO` pasted, the Vitest style from an existing test, owned files, and `npm test -- notifications` + `npx tsc --noEmit` as the check.
 
 **Verify**
 - B1: diff in scope; tests pass on rerun; but `read` endpoint didn't check the notification belongs to the current user → security issue. Correction brief quoting the line; re-dispatched; fixed and a test added for another user's id → 404.
