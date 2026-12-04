@@ -1,6 +1,6 @@
 ---
-name: omega
-description: Planner/worker orchestration for big jobs — the main session (Opus 5.5) plans and verifies while cheap Haiku subagents do the legwork in parallel. Use this whenever a task is large or splittable: multi-file builds, refactors, migrations, test-suite work, codebase audits, feature work across many files, or any research question that spans several sources, angles, options or competitors (market research, library/tool/vendor comparisons, literature or docs sweeps, due diligence, "find everything about X", "what are my options for Y"). Also use it when the user says "omega", "god mode", "Opus plans Haiku builds", "use subagents", "fan out", "parallelize this", or wants to cut cost on a big task, and when they ask to install this setup into a project. Skip it for small one-shot edits or quick factual questions.
+name: z9
+description: Planner/worker orchestration for big jobs — the main session (Opus 5.5) plans and verifies while cheap Haiku subagents do the legwork in parallel. Use this whenever a task is large or splittable: multi-file builds, refactors, migrations, test-suite work, codebase audits, feature work across many files, or any research question that spans several sources, angles, options or competitors (market research, library/tool/vendor comparisons, literature or docs sweeps, due diligence, "find everything about X", "what are my options for Y"). Also use it when the user types /z9 or says "z9", "sicko mode", "omega", "god mode", "Opus plans Haiku builds", "use subagents", "fan out", "parallelize this", or wants to cut cost on a big task, and when they ask to install this setup into a project. Skip it for small one-shot edits or quick factual questions.
 ---
 
 # Omega: Opus plans, Haiku works, Opus verifies
@@ -120,4 +120,4 @@ Your context window is the scarce resource; Haiku's is cheap. Push bulk reading 
 
 ## Installing Omega into a project
 
-If the user asks to set this up in a project ("install omega", "add omega to this repo"), follow `references/setup.md`. It copies the Haiku agents (and the Sonnet escalation agent) into `.claude/agents/`, adds an Omega section to `CLAUDE.md`, and offers the recommended model/effort/compaction settings. Show the user what will change before writing, and merge rather than overwrite.
+If the user asks to set this up in a project ("/z9 install", "install omega", "add z9 to this repo"), follow `references/setup.md`. It copies the Haiku agents (and the Sonnet escalation agent) into `.claude/agents/`, adds an Omega section to `CLAUDE.md`, and offers the recommended model/effort/compaction settings. Show the user what will change before writing, and merge rather than overwrite.

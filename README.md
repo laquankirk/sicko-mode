@@ -1,4 +1,6 @@
-# Omega — Opus plans, Haiku works, Opus verifies
+# SICKO MODE 🌵 `/z9`
+
+**Opus plans, Haiku works, Opus verifies.** Soundtrack: [SICKO MODE](https://www.youtube.com/watch?v=6ONRf7h3Mdk)
 
 A [Claude Code](https://claude.com/claude-code) skill for big coding and research jobs. The main session (**Opus 5.5**) plans the work, hands the bulk of it to cheap, fast **Haiku** subagents running in parallel, then checks every result before it reaches you. **Sonnet** steps in when a Haiku worker gets stuck.
 
@@ -29,7 +31,7 @@ Real savings are smaller than the raw per-token price gap, because planning and 
 ## What's inside
 
 ```
-omega/
+z9/
 ├── SKILL.md                       # the core loop: plan → dispatch → verify → integrate
 ├── references/
 │   ├── briefing.md                # how to brief subagents; templates; good vs bad examples
@@ -54,22 +56,22 @@ omega/
 **For all your projects (personal skill):**
 
 ```bash
-git clone https://github.com/zaydhammad-pixel/omega-skill.git
+git clone https://github.com/zaydhammad-pixel/sicko-mode.git
 ```
 
 ```bash
-mkdir -p ~/.claude/skills && cp -R omega-skill/omega ~/.claude/skills/omega
+mkdir -p ~/.claude/skills && cp -R sicko-mode/z9 ~/.claude/skills/z9
 ```
 
-**For one project only:** copy the `omega` folder into the project at `.claude/skills/omega`.
+**For one project only:** copy the `z9` folder into the project at `.claude/skills/z9`.
 
-Restart Claude Code (or start a new session), and `/omega` will show up as a skill.
+Restart Claude Code (or start a new session), and `/z9` will show up as a skill.
 
 ### Optional: install the agents and settings into a project
 
 From inside a project, ask Claude:
 
-> install omega in this project
+> /z9 install in this project
 
 Claude will show you the changes, then:
 - copy `omega-builder`, `omega-researcher` and `omega-specialist` into `.claude/agents/`
@@ -89,15 +91,15 @@ The skill works without these. If the agents aren't installed, Claude uses gener
 The skill triggers on its own for big or splittable tasks. You can also ask for it by name:
 
 ```
-/omega migrate all our class components in src/components to hooks
+/z9 migrate all our class components in src/components to hooks
 ```
 
 ```
-use omega: compare Supabase, Neon and PlanetScale for our app — we need branching, row-level security and EU hosting
+/z9 compare Supabase, Neon and PlanetScale for our app — we need branching, row-level security and EU hosting
 ```
 
 ```
-omega this: audit the API for auth and input-validation issues before launch
+/z9 audit the API for auth and input-validation issues before launch
 ```
 
 **Build mode:** Opus maps the project, records the baseline test results, writes the shared types and contracts, and gives each Haiku builder its own set of files. Builders work in parallel waves. Opus reviews every diff, reruns the checks, and runs the full suite at the end.
